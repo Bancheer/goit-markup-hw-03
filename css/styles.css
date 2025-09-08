@@ -1,46 +1,90 @@
-:root {
-  /* C6: палитра */
-  --text: #2e2f42; /* C10 доминантный текст */
-  --muted: #434455;
-  --accent: #4d5ae5; /* интерактивы */
-  --accent-hover: #404bbf; /* hover/focus */
-  --bg: #ffffff;
-  --bg-alt: #f4f4fd;
-  --line: #e7e9fc;
-}
-
-/* C1, C7–C10: глобально только body */
-body {
+/* ========== Reset & base (B1–B6) ========== */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
   margin: 0;
-  font-family: "Roboto", Arial, sans-serif; /* C7, C8 */
-  color: var(--text); /* C10 */
-  background: var(--bg);
 }
-
-/* Утилиты */
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
 img {
   display: block;
   max-width: 100%;
   height: auto;
 }
-ul {
-  list-style: none;
-  margin: 0;
-  padding-left: 0;
+button {
+  font: inherit;
+  cursor: pointer;
 }
-.container {
-  width: 1158px;
-  max-width: calc(100% - 2 * 15px);
-  margin: 0 auto;
-  padding: 0 15px;
+a {
+  color: inherit;
+  text-decoration: none;
 }
 
-/* Header (B12 одинаков на страницах) */
-.header {
-  border-bottom: 1px solid var(--line);
+.list {
+  list-style: none;
 }
-.nav {
-  display: flex;
+.link {
+  text-decoration: none;
+  color: inherit;
+}
+
+:root {
+  --text: #2e2f42;
+  --muted: #434455;
+  --accent: #4d5ae5;
+  --accent-hover: #404bbf;
+  --bg: #ffffff;
+  --bg-alt: #f4f4fd;
+  --line: #e7e9fc;
+}
+
+/* Глобально (C7–C10) */
+body {
+  margin: 0;
+  font-family: "Roboto", Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+/* ========== Layout (B7–B9, B14–B15) ========== */
+.container {
+  width: 1158px; /* B8 */
+  padding-left: 15px;
+  padding-right: 15px;
+  margin-left: auto; /* центрирование */
+  margin-right: auto;
+}
+
+.section {
+  /* единые отступы секций внутрь (B15) */
+  padding-top: 120px;
+  padding-bottom: 120px;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  clip: rect(1px, 1px, 1px, 1px);
+  padding: 0;
+  border: 0;
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+}
+
+/* ========== Header (B10, B13) ========== */
+.header {
+  border-bottom: 1px solid rgba(46, 47, 66, 0.08); /* тонкая нижняя рамка (B13) */
+  background-color: #fff;
+}
+.header__wrap {
+  display: flex; /* B10 */
   align-items: center;
   gap: 40px;
 }
@@ -49,80 +93,86 @@ ul {
   font-weight: 800;
   font-size: 18px;
   letter-spacing: 0.03em;
-  text-decoration: none;
-  color: var(--text);
 }
+.logo span,
 .logo-accent {
   color: var(--accent);
+} /* поддержка обоих вариантов */
+.nav {
+  margin-left: 76px;
 }
-.site-nav .menu {
+.nav__list {
   display: flex;
   gap: 40px;
-}
-.link {
-  text-decoration: none;
-  color: var(--text);
-  padding: 24px 0;
-  display: inline-block;
-}
+} /* B3: без крайних маргинов */
 .contacts {
+  display: flex;
+  gap: 40px;
   margin-left: auto;
 }
-.contacts-list {
-  display: flex;
-  gap: 40px;
+.nav__link,
+.contacts__link {
+  padding: 24px 0;
+  display: block;
 }
-.contact-link {
+.contacts__link {
   color: var(--muted);
-  text-decoration: none;
 }
-
-/* C4, C5: интерактивные состояния */
 .link:hover,
 .link:focus {
   color: var(--accent);
 }
-.contact-link:hover,
-.contact-link:focus {
-  color: var(--accent);
-}
 
-/* Hero */
+/* ========== Hero (пример на index) ========== */
 .hero {
   background: var(--text);
   color: #fff;
-  padding: 188px 0;
   text-align: center;
+  padding: 188px 0;
 }
-.hero-title {
+.hero__title {
   font-size: 56px;
   line-height: 1.07;
   letter-spacing: 0.02em;
-  max-width: 496px;
+  max-width: 600px;
   margin: 0 auto 48px;
 }
-.btn {
-  cursor: pointer;
-  border-radius: 4px;
-  border: 1px solid transparent;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-}
-.btn-primary {
-  background: var(--accent);
-  color: #fff;
+.hero__btn {
   padding: 16px 32px;
   border: none;
+  border-radius: 4px;
+  background: var(--accent);
+  color: #fff;
 }
-.btn-primary:hover,
-.btn-primary:focus {
+.hero__btn:hover,
+.hero__btn:focus {
   background: var(--accent-hover);
 }
 
-/* Sections */
-.section {
-  padding: 120px 0;
+/* ========== Benefits (B10, B16, B11, B12) ========== */
+.benefits__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
 }
+.benefits__item {
+  flex: 0 0 calc((100% - 72px) / 4); /* 4 колонки: 3*24=72 (B16) */
+}
+.benefits__title {
+  margin-bottom: 8px;
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  color: #2e2f42;
+}
+.benefits__text {
+  color: #434455;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+}
+
+/* ========== Section titles (общие) ========== */
 .section-title {
   font-size: 36px;
   line-height: 1.11;
@@ -130,52 +180,157 @@ ul {
   margin: 0 0 72px;
 }
 
-/* Features */
-.features {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
+/* ========== Portfolio filters (B10) ========== */
+.filters {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 72px;
+}
+.filter-btn {
+  padding: 12px 24px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background-color: var(--bg-alt);
+  color: var(--accent);
+}
+
+/* ========== Cards grid (B16–B17) ========== */
+.cards {
+  display: flex;
+  flex-wrap: wrap;
   gap: 24px;
 }
-.feature-title {
-  font-size: 20px;
-  font-weight: 500;
-  line-height: 1.2;
+.card {
+  flex: 0 0 calc((100% - 48px) / 3); /* 3 колонки: 2*24=48 (портфолио) */
+  background: #fff;
+}
+.card__link {
+  display: block;
+}
+
+/* Рамка только у нижней части карточки (B17) */
+.card__body {
+  padding: 32px 16px;
+  border: 1px solid var(--line);
+  border-top: none;
+}
+.card__title {
   margin: 0 0 8px;
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  color: #2e2f42;
 }
-.feature-text {
-  color: var(--muted);
+.card__tag {
+  color: #434455;
   line-height: 1.5;
-  margin: 0;
+  letter-spacing: 0.02em;
 }
 
-/* Works */
-.works {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+/* ========== Footer ========== */
+.footer {
+  background-color: #2e2f42;
+  color: #f4f4fd;
+  padding-top: 100px;
+  padding-bottom: 100px;
+}
+.footer .container {
+  /* контейнер центрируется страницей */
+  /* ничего особенного не нужно */
+}
+.footer__wrap {
+  width: 264px; /* как в макете */
+  margin-left: 0; /* прижимаем к левому краю КОНТЕЙНЕРА */
+  margin-right: auto; /* и не даём центрироваться */
+}
+.footer__logo {
+  color: #4d5ae5;
+  display: inline-block;
+  margin-bottom: 16px;
+}
+.footer__text {
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+}
+
+/* =========================================================
+   Adapters — поддержка твоих старых классов (чтобы ничего не ломалось)
+   ========================================================= */
+
+/* Старые фильтры */
+.filter {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 72px;
+}
+.btn {
+  padding: 12px 24px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background-color: var(--bg-alt);
+  color: var(--accent);
+}
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+}
+.btn-primary:hover,
+.btn-primary:focus {
+  background: var(--accent-hover);
+}
+
+/* Старые сетки → эквивалент на Flex (B10/B16) */
+.grid {
+  display: flex;
+  flex-wrap: wrap;
   gap: 24px;
 }
+.tile {
+  flex: 0 0 calc((100% - 48px) / 3);
+  background: #fff;
+}
+.meta {
+  padding: 32px 16px;
+  border: 1px solid var(--line);
+  border-top: none;
+}
+.thumb {
+  display: block;
+}
 
-/* Team */
+/* Works (если используешь отдельный список) */
+.works {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+.works > li {
+  flex: 0 0 calc((100% - 48px) / 3);
+}
+
+/* Team (если используешь старую разметку .team) */
 .team-section {
   background: var(--bg-alt);
 }
 .team {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  display: flex;
+  flex-wrap: wrap;
   gap: 24px;
 }
-.card {
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  text-align: center;
-  padding-bottom: 32px;
-}
+.team > .card {
+  flex: 0 0 calc((100% - 72px) / 4);
+} /* 4 колонки под макет */
 .card-title {
+  /* сопоставление старых заголовков с новым стилем */
   font-size: 20px;
   font-weight: 500;
   line-height: 1.2;
   margin: 32px 0 8px;
+  color: #2e2f42;
 }
 .card-text {
   color: var(--muted);
@@ -183,61 +338,7 @@ ul {
   margin: 0;
 }
 
-/* Footer */
-.footer {
-  background: var(--text);
-  color: #f4f4fd;
-  padding: 100px 0;
-}
-.footer-logo {
-  color: #f4f4fd;
-  text-decoration: none;
-}
-.footer-text {
-  max-width: 264px;
-  line-height: 1.5;
-  margin: 16px 0 0;
-}
-
-/* Portfolio page */
-.filter {
-  display: flex;
-  gap: 24px;
-  justify-content: center;
-  margin: 0 0 72px;
-}
-.btn {
-  padding: 12px 24px;
-}
-.grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-}
-.tile {
-  border: 1px solid var(--line);
-  border-top: none;
-}
-.thumb {
-  display: block;
-}
-.meta {
-  padding: 32px 16px;
-}
-.meta h3 {
-  font-size: 20px;
-  font-weight: 500;
-  line-height: 1.2;
-  margin: 0 0 8px;
-}
-.meta p {
-  color: var(--muted);
-  line-height: 1.5;
-  margin: 0;
-}
+/* Мелочи */
 address {
-  font-style: normal; 
+  font-style: normal;
 }
-
-
-/* C3: без !important — не используем */
